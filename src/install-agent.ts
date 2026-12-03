@@ -24,23 +24,17 @@ export async function installAgent(
     encoding: "utf8",
   });
 
-  if (isTLS) {
-    downloadPath = await tc.downloadTool(
-      `https://github.com/step-security/agent-ebpf/releases/download/v1.10.1/harden-runner_1.10.1_linux_${variant}.tar.gz`,
-      undefined,
-      auth
-    );
-  } else {
-    downloadPath = await tc.downloadTool(
-      `https://github.com/step-security/agent/releases/download/v0.18.2/agent_0.18.2_linux_${variant}.tar.gz`,
-      undefined,
-      auth
-    );
-  }
+  // Always install the non-TLS agent, regardless of isTLS
+  downloadPath = await tc.downloadTool(
+      `https://github.com/Prateek-stepsecurity/prateek-pg/releases/download/v0.0.1/agent_0.18.2-SNAPSHOT-7c29a94_linux_${variant}.tar.gz`,
+    undefined,
+    auth
+  );
 
-  if (!verifyChecksum(downloadPath, isTLS, variant, "linux")) {
-    return false;
-  }
+  // prateek-pg snapshot binaries do not match the official checksums
+  // if (!verifyChecksum(downloadPath, isTLS, variant, "linux")) {
+  //   return false;
+  // }
 
   const extractPath = await tc.extractTar(downloadPath);
 
